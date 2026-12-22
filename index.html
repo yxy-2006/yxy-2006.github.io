@@ -1,67 +1,47 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <title>大美青海｜我的家乡</title>
-    <style>
-        *{
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body{
-            font-family: "Microsoft Yahei", sans-serif;
-            background-color: #e8f4fc;
-            padding: 30px;
-        }
-        .container{
-            background: #ffffff;
-            width: 750px;
-            margin: 0 auto;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.12);
-        }
-        h1{
-            color: #195b8c;
-            text-align: center;
-            margin-bottom: 10px;
-        }
-        .slogan{
-            text-align: center;
-            color: #666;
-            margin-bottom: 30px;
-            font-size:17px;
-        }
-        h2{
-            color:#2c73a5;
-            margin:25px 0 10px;
-        }
-        p{
-            color:#444;
-            line-height:1.8;
-            font-size:16px;
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <h1>大美青海</h1>
-        <div class="slogan">三江之源，高原净土</div>
+<meta charset="UTF-8">
+<title>大美青海｜我的家乡</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        <h2>🌄 家乡简介</h2>
-        <p>青海位于青藏高原，是长江、黄河、澜沧江的发源地。这里地域辽阔，多民族和睦共处，风光纯净壮阔。</p>
+body {
+    font-family: "Microsoft Yahei", sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #fff;
+    position: relative;
+    padding-top: 70px;
+}
 
-        <h2>🏞 风景名胜</h2>
-        <p>青海湖、茶卡盐湖、祁连大草原、塔尔寺、可可西里，雪山湖泊相映，处处皆是高原画卷。</p>
+/* 顶部导航栏 */
+.nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.85);
+    z-index: 10;
+    text-align: center;
+    padding: 16px 0;
+}
+.nav-bar a {
+    text-decoration: none;
+    color: #195b8c;
+    font-size: 17px;
+    margin: 0 18px;
+    font-weight: 500;
+}
+.nav-bar a:hover {
+    color: #0f3b5c;
+    text-decoration: underline;
+}
 
-        <h2>🎭 民族文化</h2>
-        <p>藏、回、土、撒拉等多民族文化交融，锅庄舞、土族盘绣、花儿民歌，传承着独特的高原风情。</p>
-
-        <h2>🍜 特色美食</h2>
-        <p>手抓羊肉、青稞糌粑、尕面片、青海老酸奶，质朴鲜香，是属于高原独有的味道。</p>
-    </div>
-</body>
-</html>
-
-
+/* 动态茶卡盐湖背景 */
+.bg-scene {
+    pos
