@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>冶晓燕 | 个人主页</title>
+    <title>欢迎来到我的世界</title>
     <style>
         * {
             margin: 0;
@@ -13,150 +13,161 @@
         }
         body {
             font-family: "Microsoft Yahei", sans-serif;
-            color: #333;
+            color: #222;
+            background: #f8f8f8;
             line-height: 1.7;
         }
-
-        /* 启动遮罩页 */
-        #splash {
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
+        /* 视频首屏 */
+        .hero {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
         }
-        #splash video {
-            position: absolute;
+        .hero video {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
         }
-        .splash-box {
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 1;
+        }
+        .hero-title {
             position: relative;
             z-index: 2;
-            backdrop-filter: blur(12px);
-            background: rgba(255,255,255,0.22);
-            padding: 40px 60px;
-            border-radius: 20px;
-            border: 1px solid rgba(255,255,255,0.35);
+            font-size: 42px;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
         }
-        .splash-text {
-            font-size: 26px;
-            color: white;
-            letter-spacing: 3px;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        .hero-title:hover {
+            color: #b8e1ff;
+            text-shadow: 0 0 12px #8ec8f0;
         }
-
-        /* 主页面（默认隐藏） */
-        #mainPage {
-            display: none;
-        }
+        /* 导航栏 */
         nav {
-            background: #ffffff;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
             position: sticky;
             top: 0;
-            z-index: 999;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(8px);
+            z-index: 99;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
         .nav-wrap {
             max-width: 1100px;
             margin: 0 auto;
             display: flex;
             justify-content: center;
+            gap: 32px;
+            padding: 14px 20px;
             flex-wrap: wrap;
         }
         .nav-wrap a {
-            padding: 14px 20px;
             text-decoration: none;
-            color: #555;
+            color: #333;
+            font-weight: 500;
             transition: 0.25s;
         }
         .nav-wrap a:hover {
-            color: #2980b9;
-            background-color: #f0f7ff;
+            color: #4078b3;
         }
-        .container {
+        /* 通用板块 */
+        section {
             max-width: 1100px;
             margin: 0 auto;
-            padding: 30px 20px;
-        }
-        section {
-            padding: 60px 0;
+            padding: 60px 24px;
         }
         section h2 {
-            color: #2c3e50;
+            font-size: 26px;
             margin-bottom: 20px;
-            border-left: 4px solid #3498db;
-            padding-left: 12px;
+            color: #2c425b;
         }
         .card {
-            background: white;
+            background: #fff;
             padding: 28px;
-            border-radius: 12px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
             margin-bottom: 20px;
         }
-        .info-row {
-            margin: 8px 0;
+        .map-box {
+            width: 100%;
+            height: 320px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 16px 0;
         }
-        img {
-            max-width: 100%;
-            border-radius: 10px;
-            margin: 15px 0;
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .grid-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
         }
         .grid-item {
-            margin: 12px 0;
+            background: #f3f7fa;
+            padding: 18px;
+            border-radius: 12px;
+        }
+        .grid-item h4 {
+            margin-bottom: 8px;
+            color: #2c425b;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-size: 14px;
         }
     </style>
 </head>
 <body>
-    <!-- 启动欢迎页 -->
-    <div id="splash">
+    <!-- 视频首屏 -->
+    <div class="hero">
         <video autoplay muted loop playsinline>
             <source src="bg.mp4" type="video/mp4">
         </video>
-        <div class="splash-box">
-            <div class="splash-text">欢迎走进我的世界</div>
-        </div>
+        <div class="hero-title" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">欢迎来到我的世界</div>
     </div>
 
-    <!-- 你的主页内容 -->
-    <div id="mainPage">
-        <nav>
-            <div class="nav-wrap">
-                <a href="#home">首页</a>
-                <a href="#intro">个人简介</a>
-                <a href="#hometown">我的家乡青海</a>
-                <a href="#scenery">青海风光</a>
-                <a href="#food">特色美食</a>
-                <a href="#culture">人文风情</a>
-            </div>
-        </nav>
+    <!-- 导航 -->
+    <nav>
+        <div class="nav-wrap">
+            <a href="#home">首页</a>
+            <a href="#intro">个人简介</a>
+            <a href="#hometown">我的家乡青海</a>
+            <a href="#scenery">青海风光</a>
+            <a href="#food">特色美食</a>
+            <a href="#culture">人文风情</a>
+        </div>
+    </nav>
 
-        <div class="container">
-            <section id="home">
-                <div class="card" style="text-align:center;">
-                    <h1>欢迎来到我的个人主页</h1>
-                    <p style="margin-top:12px; color:#666;">很高兴与你相遇✨</p>
-                </div>
-            </section>
+    <!-- 首页板块 -->
+    <section id="home">
+        <div class="card">
+            <h2>首页</h2>
+            <p>很高兴与你相遇，这里是属于我的小世界。你可以在这里认识我，也一起走进青海辽阔的高原大地。</p>
+        </div>
+    </section>
 
-            <section id="intro">
-                <h2>个人简介</h2>
-                <div class="card">
-                    <h3>关于我</h3>
-                    <div class="info-row">姓名：冶晓燕</div>
-                    <div class="info-row">学院：信息工程与自动化学院</div>
-                    <div class="info-row">家乡：青海省海东市</div>
-                    <div class="info-row">专业：通信工程</div>
-                    <p style="margin-top:16px;">
-                        我热衷于在文字里邂逅不同的人生，也喜欢用相机定格生活里的细碎美好。闲暇时会钻进厨房捣鼓美食。我迷恋人生沿途的风景，也珍惜校园时光，总盼着能把那些温柔又闪光的瞬间，都积攒起来和你分享。
-                    </p>
-                </div>
-                <div class="card">
-                    <h3>我的爱好</h3>
-                    <p>拍照</p>
-                </div>
-          
+    <!-- 个人简介 -->
+    <section id="intro">
+        <h2>个人简介</h2>
+        <div class="card">
+            <h3>关于我</h3>
+            <p><strong>姓名：</strong>冶晓燕</p>
+            <p><strong>学院：</strong>信息工程与自动化学院</p>
+            <p><strong>家乡：</st
