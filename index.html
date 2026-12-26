@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -14,11 +13,46 @@
         }
         body {
             font-family: "Microsoft Yahei", sans-serif;
-            background-color: #f8f9fa;
             color: #333;
             line-height: 1.7;
         }
-        /* 导航栏 */
+
+        /* 启动遮罩页 */
+        #splash {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        #splash video {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .splash-box {
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(12px);
+            background: rgba(255,255,255,0.22);
+            padding: 40px 60px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.35);
+        }
+        .splash-text {
+            font-size: 26px;
+            color: white;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+
+        /* 主页面（默认隐藏） */
+        #mainPage {
+            display: none;
+        }
         nav {
             background: #ffffff;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
@@ -78,69 +112,51 @@
     </style>
 </head>
 <body>
-    <!-- 导航 -->
-    <nav>
-        <div class="nav-wrap">
-            <a href="#home">首页</a>
-            <a href="#intro">个人简介</a>
-            <a href="#hometown">我的家乡青海</a>
-            <a href="#scenery">青海风光</a>
-            <a href="#food">特色美食</a>
-            <a href="#culture">人文风情</a>
+    <!-- 启动欢迎页 -->
+    <div id="splash">
+        <video autoplay muted loop playsinline>
+            <source src="bg.mp4" type="video/mp4">
+        </video>
+        <div class="splash-box">
+            <div class="splash-text">欢迎走进我的世界</div>
         </div>
-    </nav>
+    </div>
 
-    <div class="container">
-        <!-- 首页 -->
-        <section id="home">
-            <div class="card" style="text-align:center;">
-                <h1>欢迎来到我的个人主页</h1>
-                <p style="margin-top:12px; color:#666;">很高兴与你相遇✨</p>
+    <!-- 你的主页内容 -->
+    <div id="mainPage">
+        <nav>
+            <div class="nav-wrap">
+                <a href="#home">首页</a>
+                <a href="#intro">个人简介</a>
+                <a href="#hometown">我的家乡青海</a>
+                <a href="#scenery">青海风光</a>
+                <a href="#food">特色美食</a>
+                <a href="#culture">人文风情</a>
             </div>
-        </section>
+        </nav>
 
-        <!-- 个人简介 -->
-        <section id="intro">
-            <h2>个人简介</h2>
-            <div class="card">
-                <h3>关于我</h3>
-                <div class="info-row">姓名：冶晓燕</div>
-                <div class="info-row">学院：信息工程与自动化学院</div>
-                <div class="info-row">家乡：青海省海东市</div>
-                <div class="info-row">专业：通信工程</div>
-                <p style="margin-top:16px;">
-                    我热衷于在文字里邂逅不同的人生，也喜欢用相机定格生活里的细碎美好。闲暇时会钻进厨房捣鼓美食。我迷恋人生沿途的风景，也珍惜校园时光，总盼着能把那些温柔又闪光的瞬间，都积攒起来和你分享。
-                </p>
-            </div>
-            <div class="card">
-                <h3>我的爱好</h3>
-                <p>拍照</p>
-            </div>
-        </section>
+        <div class="container">
+            <section id="home">
+                <div class="card" style="text-align:center;">
+                    <h1>欢迎来到我的个人主页</h1>
+                    <p style="margin-top:12px; color:#666;">很高兴与你相遇✨</p>
+                </div>
+            </section>
 
-        <!-- 我的家乡青海 -->
-        <section id="hometown">
-            <h2>我的家乡青海</h2>
-            <div class="card">
-                <p>
-                    青海，以大地为壤，以岁月为根，是承载苍茫、孕育壮阔的生命之树。
-                </p>
-                <p style="margin-top:12px;">
-                    这片土地藏着岁月沉淀的厚重与蓬勃不绝的生命力。青海湖的蓝，蓝得纯粹又深邃，像一块被上苍遗落的蓝宝石，嵌在广袤高原之上，湖水拍打着岸边经石，无声诉说着时光的悠长，恰似深扎于地下的根须，默默守护着这片高原。远处祁连山连绵起伏，山顶积雪皑皑，山脚下是无边碧草连天，牛羊散落其间如珍珠点缀，牧歌悠悠穿风越山，满是生命与土地相依的安然。
-                </p>
-                <p style="margin-top:12px;">
-                    戈壁与草原相依，荒漠与绿洲共生，青海的地貌藏着极致反差与和谐。阳光洒在茶卡盐湖，天地融为一体，盐晶铺就纯白之路，抬头便是触手可及的湛蓝，仿佛能触碰高原的纯净灵魂。河湟谷地炊烟袅袅，藏式民居错落有致，经幡在风中猎猎作响，每一抹色彩都承载着虔诚祈愿，彩陶纹路里藏着远古先民的烟火，热贡艺术的色彩晕染着多元文化的交融，皆是岁月传承的枝繁叶茂。
-                </p>
-                <p style="margin-top:12px;">
-                    这里的人质朴赤诚，把深情藏在对自然的敬畏中。没有喧嚣浮躁，唯有天地辽阔，岁月安然。那份扎根土地、守望相伴的温情，就像青海湖的水一样静静流淌，在岁月里更迭绵延，让每一个走近它的人，都能感受到这片高原的温柔与厚重。
-                </p>
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Qinghai_in_China.svg/800px-Qinghai_in_China.svg.png" alt="青海省地图">
-            </div>
-        </section>
-
-        <!-- 青海风光 -->
-        <section id="scenery">
-            <h2>青海风光</h2>
-            <div class="card">
-                <div class="grid-item">
-                    <strong>青
+            <section id="intro">
+                <h2>个人简介</h2>
+                <div class="card">
+                    <h3>关于我</h3>
+                    <div class="info-row">姓名：冶晓燕</div>
+                    <div class="info-row">学院：信息工程与自动化学院</div>
+                    <div class="info-row">家乡：青海省海东市</div>
+                    <div class="info-row">专业：通信工程</div>
+                    <p style="margin-top:16px;">
+                        我热衷于在文字里邂逅不同的人生，也喜欢用相机定格生活里的细碎美好。闲暇时会钻进厨房捣鼓美食。我迷恋人生沿途的风景，也珍惜校园时光，总盼着能把那些温柔又闪光的瞬间，都积攒起来和你分享。
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>我的爱好</h3>
+                    <p>拍照</p>
+                </div>
+          
