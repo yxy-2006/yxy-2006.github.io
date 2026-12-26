@@ -17,23 +17,15 @@
             background: #f8f8f8;
             line-height: 1.7;
         }
-        /* 视频首屏 */
+        /* 首屏背景图 */
         .hero {
             width: 100%;
             height: 100vh;
             position: relative;
-            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-        }
-        .hero video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            position: absolute;
-            top: 0;
-            left: 0;
+            background: url("lake-sunset.jpg") no-repeat center center / cover;
         }
         .hero::after {
             content: "";
@@ -45,14 +37,16 @@
         .hero-title {
             position: relative;
             z-index: 2;
-            font-size: 42px;
+            font-size: 64px;
+            font-style: italic;
             color: #fff;
             cursor: pointer;
             transition: 0.3s;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.45);
         }
         .hero-title:hover {
-            color: #b8e1ff;
-            text-shadow: 0 0 12px #8ec8f0;
+            color: #ffe9b8;
+            text-shadow: 0 0 18px #ffcf70;
         }
         /* 导航栏 */
         nav {
@@ -135,11 +129,8 @@
     </style>
 </head>
 <body>
-    <!-- 视频首屏 -->
+    <!-- 首屏 -->
     <div class="hero">
-        <video autoplay muted loop playsinline>
-            <source src="bg.mp4" type="video/mp4">
-        </video>
         <div class="hero-title" onclick="document.getElementById('home').scrollIntoView({behavior:'smooth'})">欢迎来到我的世界</div>
     </div>
 
@@ -170,4 +161,7 @@
             <h3>关于我</h3>
             <p><strong>姓名：</strong>冶晓燕</p>
             <p><strong>学院：</strong>信息工程与自动化学院</p>
-            <p><strong>家乡：</st
+            <p><strong>家乡：</strong>青海省海东市</p>
+            <p><strong>专业：</strong>通信工程</p>
+            <br>
+            <p>我热衷于在文字里邂逅不同的人生，也喜欢用相机定格生活里的细碎美好。闲暇时会钻进厨房捣鼓美食。我迷恋人生沿途的风景，也珍惜校园时光，总盼着能把那些温柔又闪
