@@ -1,170 +1,187 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to My World</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-        body {
-            font-family: "Microsoft Yahei", sans-serif;
-            color: #222;
-            background: #f8f8f8;
-            line-height: 1.7;
-            overflow: hidden;
-        }
-        body.unlock {
-            overflow: auto;
-        }
-        /* 全屏封面 */
-        .cover {
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            background: url("lake-sunset.jpg") no-repeat center center / cover;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: opacity 0.6s ease;
-        }
-        .cover::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background: rgba(0,0,0,0.45);
-        }
-        .cover.fade-out {
-            opacity: 0;
-            pointer-events: none;
-        }
-        .cover-text {
-            position: relative;
-            z-index: 2;
-            font-size: 64px;
-            font-style: italic;
-            color: #fff;
-            text-shadow: 0 4px 20px rgba(0,0,0,0.45);
-            transition: 0.3s;
-        }
-        .cover:hover .cover-text {
-            color: #ffe9b8;
-            text-shadow: 0 0 18px #ffcf70;
-        }
-        /* 导航栏 */
-        nav {
-            position: sticky;
-            top: 0;
-            background: rgba(255,255,255,0.92);
-            backdrop-filter: blur(8px);
-            z-index: 99;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-        .nav-wrap {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: center;
-            gap: 32px;
-            padding: 14px 20px;
-            flex-wrap: wrap;
-        }
-        .nav-wrap a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: 0.25s;
-        }
-        .nav-wrap a:hover {
-            color: #4078b3;
-        }
-        /* 板块 */
-        section {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 60px 24px;
-        }
-        section h2 {
-            font-size: 26px;
-            margin-bottom: 20px;
-            color: #2c425b;
-        }
-        .card {
-            background: #fff;
-            padding: 28px;
-            border-radius: 14px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-            margin-bottom: 20px;
-        }
-        .map-box {
-            width: 100%;
-            height: 320px;
-            border: 1px solid #eee;
-            border-radius: 12px;
-            overflow: hidden;
-            margin: 16px 0;
-        }
-        .map-box iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-        .grid-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 16px;
-        }
-        .grid-item {
-            background: #f3f7fa;
-            padding: 18px;
-            border-radius: 12px;
-        }
-        .grid-item h4 {
-            margin-bottom: 8px;
-            color: #2c425b;
-        }
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #666;
-            font-size: 14px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to My World</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family: "Times New Roman", serif;}
+
+/* 开场封面层 */
+.cover{
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.video-bg{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+}
+.video-bg video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.mask{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+}
+.cover-content{
+  z-index:2;
+  padding:20px;
+  animation: fadeIn 1.5s ease both;
+}
+.welcome-title{
+  font-size: clamp(36px, 7vw, 72px);
+  color:#f5d77a;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  text-shadow: 0 0 20px rgba(245,215,122,0.5);
+  margin-bottom:32px;
+}
+.enter-btn{
+  position:relative;
+  display:inline-block;
+  padding:16px 44px;
+  color:#fff;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  text-decoration:none;
+  border-radius:999px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border:1px solid rgba(255,255,255,0.18);
+  transition:0.3s ease;
+  overflow:hidden;
+}
+/* 旋转金色边框光效 */
+.enter-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  padding: 2px;
+  background: linear-gradient(120deg, transparent, rgba(245,215,122,0.6), transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  animation: borderGlow 2.4s linear infinite;
+  opacity: 0.6;
+}
+.enter-btn:hover{
+  background:rgba(245,215,122,0.18);
+  border-color:rgba(245,215,122,0.45);
+  transform:translateY(-3px);
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes borderGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 主页主体 */
+#main{
+  min-height:100vh;
+  background:#0f1220;
+  color:#fff;
+  padding:0;
+}
+nav{
+  position:sticky;
+  top:0;
+  background:rgba(15,18,32,0.85);
+  backdrop-filter:blur(8px);
+  z-index:10;
+  text-align:center;
+  padding:16px 0;
+}
+nav a{
+  color:#f5d77a;
+  text-decoration:none;
+  margin:0 14px;
+}
+nav a:hover{
+  text-decoration:underline;
+}
+section{
+  padding:70px 20px;
+  max-width:1000px;
+  margin:0 auto;
+}
+h2{color:#f5d77a;margin-bottom:20px;}
+</style>
 </head>
 <body>
-    <div class="cover" id="cover">
-        <div class="cover-text">Welcome to My World</div>
-    </div>
 
-    <nav>
-        <div class="nav-wrap">
-            <a href="#home">首页</a>
-            <a href="#intro">个人简介</a>
-            <a href="#hometown">我的家乡青海</a>
-            <a href="#scenery">青海风光</a>
-            <a href="#food">特色美食</a>
-            <a href="#culture">人文风情</a>
-        </div>
-    </nav>
+<!-- 开场视频封面 -->
+<div class="cover">
+  <div class="video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="assets/ocean.mp4" type="video/mp4">
+    </video>
+    <div class="mask"></div>
+  </div>
+  <div class="cover-content">
+    <h1 class="welcome-title">Welcome to My World</h1>
+    <a href="#main" class="enter-btn">Click to Enter</a>
+  </div>
+</div>
 
-    <section id="home">
-        <div class="card">
-            <h2>首页</h2>
-            <p>很高兴与你相遇，这里是属于我的小世界。你可以在这里认识我，也一起走进青海辽阔的高原大地。</p>
-        </div>
-    </section>
+<!-- 你的主页 -->
+<div id="main">
+  <nav>
+    <a href="#home">首页</a>
+    <a href="#intro">个人简介</a>
+    <a href="#hometown">我的家乡青海</a>
+    <a href="#view">青海风光</a>
+    <a href="#food">特色美食</a>
+    <a href="#culture">人文风情</a>
+  </nav>
 
-    <section id="intro">
-        <h2>个人简介</h2>
-        <div class="card">
-            <h3>关于我</h3>
-            <p><strong>姓名：</strong>冶晓燕</p>
-            <p><strong>学院：</strong>信息工程与自动化学院</p>
-            <p><strong>家乡：</strong>青海省海东市</p>
-            <p><strong>专业：</strong>通信工程</p>
-            <br>
+  <section id="home">
+    <h2>首页</h2>
+    <p>欢迎来到我的世界。</p>
+  </section>
+
+  <section id="intro">
+    <h2>个人简介</h2>
+    <p>姓名：冶晓燕<br>学院：信息工程与自动化学院<br>家乡：青海省海东市<br>专业：通信工程</p>
+    <p style="margin-top:12px;">我热衷于在文字里邂逅不同的人生，也喜欢用相机定格生活里的细碎美好。闲暇时会钻进厨房捣鼓美食。我迷恋人生沿途的风景，也珍惜校园时光，总盼着能把那些温柔又闪光的瞬间，都积攒起来和你分享。爱好：拍照</p>
+  </section>
+
+  <section id="hometown">
+    <h2>我的家乡青海</h2>
+    <p>青海被誉为中华水塔，天河锁钥，是一片辽阔纯净的土地。</p>
+  </section>
+
+  <section id="view">
+    <h2>青海风光</h2>
+    <p>青海湖、茶卡盐湖、祁连草原、三江源</p>
+  </section>
+
+  <section id="food">
+    <h2>特色美食</h2>
+    <p>手抓羊肉、青海老酸奶</p>
+  </section>
+
+  <section id="culture">
+    <h2>人文风情</h2>
+    <p>多民族聚居、塔尔寺、热贡艺术</p>
+  </section>
+</div>
+
+</body>
+</html>
