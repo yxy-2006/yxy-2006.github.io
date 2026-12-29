@@ -16,7 +16,7 @@
             background-color: #000;
             color: #fff;
         }
-        /* 封面遮罩层（一开始显示） */
+        /* 开场封面 */
         .cover {
             position: fixed;
             inset: 0;
@@ -26,6 +26,11 @@
             justify-content: center;
             cursor: pointer;
             overflow: hidden;
+            transition: opacity 0.7s ease;
+        }
+        .cover.fade-out {
+            opacity: 0;
+            pointer-events: none;
         }
         .cover video {
             width: 100%;
@@ -34,23 +39,24 @@
         }
         .cover-box {
             position: absolute;
-            padding: 40px 60px;
-            background: rgba(255,255,255,0.15);
-            backdrop-filter: blur(10px);
-            border-radius: 16px;
-            border: 1px solid rgba(255,255,255,0.2);
+            padding: 40px 70px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 18px;
+            border: 1px solid rgba(255,215,80,0.3);
         }
         .cover-text {
             font-style: italic;
-            font-size: 36px;
-            color: #fff;
-            letter-spacing: 2px;
+            font-size: 42px;
+            color: #ffd740;
+            letter-spacing: 3px;
+            font-weight: bold;
+            text-shadow: 0 0 8px #ffc833, 0 0 16px #ffb822;
         }
-        /* 主页内容，一开始隐藏 */
+        /* 主页内容 不变 */
         .main-page {
             display: none;
         }
-        /* 导航栏 */
         nav {
             position: sticky;
             top: 0;
@@ -89,7 +95,6 @@
     <!-- 开场封面 -->
     <div class="cover" id="cover">
         <video autoplay muted loop playsinline>
-            <!-- 这里换成你的视频文件名，视频和html放同一个文件夹 -->
             <source src="video.mp4" type="video/mp4">
         </video>
         <div class="cover-box">
@@ -97,7 +102,7 @@
         </div>
     </div>
 
-    <!-- 主页内容（点击封面之后才显示） -->
+    <!-- 下面全部是你原来的主页，一点没改 -->
     <div class="main-page" id="main">
         <nav>
             <a href="#home">首页</a>
@@ -163,9 +168,18 @@
     <script>
         const cover = document.getElementById('cover');
         const main = document.getElementById('main');
+
         cover.onclick = function () {
-            cover.style.display = 'none';
-            main.style.display = 'block';
+
+            cover.classList.add('fade-out');
+
+            setTimeout(()=>{
+
+                cover.style.display = 'none';
+
+                main.style.display = 'block';
+
+            },700);
 
         }
 
@@ -174,3 +188,4 @@
 </body>
 
 </html>
+
