@@ -1,187 +1,176 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Welcome to My World</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-html{scroll-behavior:smooth;}
-body{font-family: "Times New Roman", serif;}
-
-/* 开场封面层 */
-.cover{
-  position: fixed;
-  inset: 0;
-  z-index: 99;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-}
-.video-bg{
-  position:absolute;
-  inset:0;
-  overflow:hidden;
-}
-.video-bg video{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.mask{
-  position:absolute;
-  inset:0;
-  background:rgba(0,0,0,0.4);
-}
-.cover-content{
-  z-index:2;
-  padding:20px;
-  animation: fadeIn 1.5s ease both;
-}
-.welcome-title{
-  font-size: clamp(36px, 7vw, 72px);
-  color:#f5d77a;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  text-shadow: 0 0 20px rgba(245,215,122,0.5);
-  margin-bottom:32px;
-}
-.enter-btn{
-  position:relative;
-  display:inline-block;
-  padding:16px 44px;
-  color:#fff;
-  letter-spacing:3px;
-  text-transform:uppercase;
-  text-decoration:none;
-  border-radius:999px;
-  background:rgba(255,255,255,0.08);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border:1px solid rgba(255,255,255,0.18);
-  transition:0.3s ease;
-  overflow:hidden;
-}
-/* 旋转金色边框光效 */
-.enter-btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  padding: 2px;
-  background: linear-gradient(120deg, transparent, rgba(245,215,122,0.6), transparent);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
-  animation: borderGlow 2.4s linear infinite;
-  opacity: 0.6;
-}
-.enter-btn:hover{
-  background:rgba(245,215,122,0.18);
-  border-color:rgba(245,215,122,0.45);
-  transform:translateY(-3px);
-}
-@keyframes fadeIn{
-  from{opacity:0;transform:translateY(20px);}
-  to{opacity:1;transform:translateY(0);}
-}
-@keyframes borderGlow {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-/* 主页主体 */
-#main{
-  min-height:100vh;
-  background:#0f1220;
-  color:#fff;
-  padding:0;
-}
-nav{
-  position:sticky;
-  top:0;
-  background:rgba(15,18,32,0.85);
-  backdrop-filter:blur(8px);
-  z-index:10;
-  text-align:center;
-  padding:16px 0;
-}
-nav a{
-  color:#f5d77a;
-  text-decoration:none;
-  margin:0 14px;
-}
-nav a:hover{
-  text-decoration:underline;
-}
-section{
-  padding:70px 20px;
-  max-width:1000px;
-  margin:0 auto;
-}
-h2{color:#f5d77a;margin-bottom:20px;}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to my World</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: "Microsoft Yahei", sans-serif;
+            background-color: #000;
+            color: #fff;
+        }
+        /* 封面遮罩层（一开始显示） */
+        .cover {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            overflow: hidden;
+        }
+        .cover video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .cover-box {
+            position: absolute;
+            padding: 40px 60px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .cover-text {
+            font-style: italic;
+            font-size: 36px;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        /* 主页内容，一开始隐藏 */
+        .main-page {
+            display: none;
+        }
+        /* 导航栏 */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(6px);
+            z-index: 100;
+            padding: 14px 0;
+            text-align: center;
+        }
+        nav a {
+            color: #ffd370;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 15px;
+        }
+        nav a:hover {
+            color: #fff;
+        }
+        section {
+            min-height: 100vh;
+            padding: 60px 30px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8));
+        }
+        h2 {
+            color: #ffd370;
+            margin-bottom: 20px;
+        }
+        .info-card {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+    </style>
 </head>
 <body>
+    <!-- 开场封面 -->
+    <div class="cover" id="cover">
+        <video autoplay muted loop playsinline>
+            <!-- 这里换成你的视频文件名，视频和html放同一个文件夹 -->
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        <div class="cover-box">
+            <div class="cover-text">Welcome to my world</div>
+        </div>
+    </div>
 
-<!-- 开场视频封面 -->
-<div class="cover">
-  <div class="video-bg">
-    <video autoplay muted loop playsinline>
-      <source src="assets/ocean.mp4" type="video/mp4">
-    </video>
-    <div class="mask"></div>
-  </div>
-  <div class="cover-content">
-    <h1 class="welcome-title">Welcome to My World</h1>
-    <a href="#main" class="enter-btn">Click to Enter</a>
-  </div>
-</div>
+    <!-- 主页内容（点击封面之后才显示） -->
+    <div class="main-page" id="main">
+        <nav>
+            <a href="#home">首页</a>
+            <a href="#intro">个人简介</a>
+            <a href="#hometown">我的家乡青海</a>
+            <a href="#view">青海风光</a>
+            <a href="#food">特色美食</a>
+            <a href="#culture">人文风情</a>
+        </nav>
 
-<!-- 你的主页 -->
-<div id="main">
-  <nav>
-    <a href="#home">首页</a>
-    <a href="#intro">个人简介</a>
-    <a href="#hometown">我的家乡青海</a>
-    <a href="#view">青海风光</a>
-    <a href="#food">特色美食</a>
-    <a href="#culture">人文风情</a>
-  </nav>
+        <section id="home">
+            <div class="info-card">
+                <h2>首页</h2>
+                <p>欢迎来到我的世界。</p>
+            </div>
+        </section>
 
-  <section id="home">
-    <h2>首页</h2>
-    <p>欢迎来到我的世界。</p>
-  </section>
+        <section id="intro">
+            <div class="info-card">
+                <h2>个人简介</h2>
+                <h3>关于我</h3>
+                <p>姓名：冶晓燕</p>
+                <p>学院：信息工程与自动化学院</p>
+                <p>家乡：青海省海东市</p>
+                <p>专业：通信工程</p>
+                <br>
+                <p>自我介绍：我热衷于在文字里邂逅不同的人生，也喜欢用相机定格生活里的细碎美好，闲暇时会钻进厨房捣鼓美食。我迷恋人生沿途的风景，也珍惜校园时光，总盼着能把那些温柔又闪光的瞬间，都积攒起来和你分享。</p>
+                <br>
+                <h3>我的爱好</h3>
+                <p>拍照</p>
+            </div>
+        </section>
 
-  <section id="intro">
-    <h2>个人简介</h2>
-    <p>姓名：冶晓燕<br>学院：信息工程与自动化学院<br>家乡：青海省海东市<br>专业：通信工程</p>
-    <p style="margin-top:12px;">我热衷于在文字里邂逅不同的人生，也喜欢用相机定格生活里的细碎美好。闲暇时会钻进厨房捣鼓美食。我迷恋人生沿途的风景，也珍惜校园时光，总盼着能把那些温柔又闪光的瞬间，都积攒起来和你分享。爱好：拍照</p>
-  </section>
+        <section id="hometown">
+            <div class="info-card">
+                <h2>我的家乡青海</h2>
+                <p>青海被誉为中华水塔，天河锦绣，是一片辽阔纯净的土地。</p>
+            </div>
+        </section>
 
-  <section id="hometown">
-    <h2>我的家乡青海</h2>
-    <p>青海被誉为中华水塔，天河锁钥，是一片辽阔纯净的土地。</p>
-  </section>
+        <section id="view">
+            <div class="info-card">
+                <h2>青海风光</h2>
+                <p>青海湖、茶卡盐湖、祁连草原、三江源。</p>
+            </div>
+        </section>
 
-  <section id="view">
-    <h2>青海风光</h2>
-    <p>青海湖、茶卡盐湖、祁连草原、三江源</p>
-  </section>
+        <section id="food">
+            <div class="info-card">
+                <h2>特色美食</h2>
+                <p>手抓羊肉、青海老酸奶。</p>
+            </div>
+        </section>
 
-  <section id="food">
-    <h2>特色美食</h2>
-    <p>手抓羊肉、青海老酸奶</p>
-  </section>
+        <section id="culture">
+            <div class="info-card">
+                <h2>人文风情</h2>
+                <p>多民族聚居、塔尔寺、热贡艺术。</p>
+            </div>
+        </section>
+    </div>
 
-  <section id="culture">
-    <h2>人文风情</h2>
-    <p>多民族聚居、塔尔寺、热贡艺术</p>
-  </section>
-</div>
+    <script>
+        const cover = document.getElementById('cover');
+        const main = document.getElementById('main');
+        cover.onclick = function () {
+            cover.style.display = 'none';
+            main.style.display = 'block';
+
+        }
+
+    </script>
 
 </body>
+
 </html>
