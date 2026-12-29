@@ -15,6 +15,7 @@
             font-family: "Microsoft Yahei", sans-serif;
             background-color: #000;
             color: #fff;
+            overflow: hidden;
         }
         /* 开场封面 */
         .cover {
@@ -22,6 +23,7 @@
             inset: 0;
             z-index: 999;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
             cursor: pointer;
@@ -33,27 +35,46 @@
             pointer-events: none;
         }
         .cover video {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
+        /* 上方单独金色大字，全部大写，舞台字幕效果 */
+        .cover-title {
+            position: relative;
+            z-index: 2;
+            font-style: italic;
+            font-weight: 900;
+            font-size: 64px;
+            color: #ffd740;
+            letter-spacing: 5px;
+            transform: scaleX(1.15);
+            text-shadow:
+                0 0 8px #ffc833,
+                0 0 18px #ffb822,
+                0 0 35px rgba(255, 170, 0, 0.35),
+                0 4px 14px rgba(0, 0, 0, 0.8);
+            margin-bottom: 30px;
+        }
+        /* 毛玻璃框 */
         .cover-box {
-            position: absolute;
-            padding: 40px 70px;
+            position: relative;
+            z-index: 2;
+            padding: 24px 50px;
             background: rgba(255,255,255,0.12);
             backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border-radius: 18px;
             border: 1px solid rgba(255,215,80,0.3);
         }
-        .cover-text {
-            font-style: italic;
-            font-size: 42px;
-            color: #ffd740;
-            letter-spacing: 3px;
-            font-weight: bold;
-            text-shadow: 0 0 8px #ffc833, 0 0 16px #ffb822;
+        .cover-hint {
+            font-size: 20px;
+            color: #fff;
+            letter-spacing: 2px;
         }
-        /* 主页内容 不变 */
+        /* 主页内容 完全不变 */
         .main-page {
             display: none;
         }
@@ -97,12 +118,13 @@
         <video autoplay muted loop playsinline>
             <source src="video.mp4" type="video/mp4">
         </video>
+        <div class="cover-title">WELCOME TO MY WORLD</div>
         <div class="cover-box">
-            <div class="cover-text">Welcome to my world</div>
+            <div class="cover-hint">Click To Enter</div>
         </div>
     </div>
 
-    <!-- 下面全部是你原来的主页，一点没改 -->
+    <!-- 主页内容，原样保留 -->
     <div class="main-page" id="main">
         <nav>
             <a href="#home">首页</a>
@@ -139,34 +161,62 @@
         <section id="hometown">
             <div class="info-card">
                 <h2>我的家乡青海</h2>
+
                 <p>青海被誉为中华水塔，天河锦绣，是一片辽阔纯净的土地。</p>
+
             </div>
+
         </section>
+
+
 
         <section id="view">
+
             <div class="info-card">
+
                 <h2>青海风光</h2>
+
                 <p>青海湖、茶卡盐湖、祁连草原、三江源。</p>
+
             </div>
+
         </section>
+
+
 
         <section id="food">
+
             <div class="info-card">
-                <h2>特色美食</h2>
+                 <h2>特色美食</h2>
+
                 <p>手抓羊肉、青海老酸奶。</p>
+
             </div>
+
         </section>
+
+
 
         <section id="culture">
+
             <div class="info-card">
+
                 <h2>人文风情</h2>
+
                 <p>多民族聚居、塔尔寺、热贡艺术。</p>
+
             </div>
+
         </section>
+
     </div>
 
+
+
     <script>
+
         const cover = document.getElementById('cover');
+
         const main = document.getElementById('main');
 
         cover.onclick = function () {
@@ -178,6 +228,8 @@
                 cover.style.display = 'none';
 
                 main.style.display = 'block';
+                
+                document.body.style.overflow = 'auto';
 
             },700);
 
@@ -188,4 +240,3 @@
 </body>
 
 </html>
-
