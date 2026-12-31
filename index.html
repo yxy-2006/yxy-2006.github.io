@@ -74,41 +74,60 @@
             color: #fff;
             letter-spacing: 2px;
         }
-        /* 主页内容 完全不变 */
+        /* 主页内容 */
         .main-page {
             display: none;
+            background: url("bg.jpg") no-repeat center center fixed;
+            background-size: cover;
         }
         nav {
             position: sticky;
             top: 0;
-            background: rgba(0,0,0,0.75);
+            background: rgba(0,0,0,0.55);
             backdrop-filter: blur(6px);
             z-index: 100;
             padding: 14px 0;
             text-align: center;
         }
+        /* 导航按钮：天蓝色毛玻璃 */
         nav a {
-            color: #ffd370;
+            display: inline-block;
+            color: #fff;
             text-decoration: none;
-            margin: 0 12px;
+            margin: 0 8px;
+            padding: 10px 16px;
             font-size: 15px;
+            background: rgba(100, 180, 255, 0.22);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(130, 200, 255, 0.35);
+            border-radius: 12px;
         }
         nav a:hover {
-            color: #fff;
+            background: rgba(100, 180, 255, 0.45);
         }
         section {
             min-height: 100vh;
             padding: 60px 30px;
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8));
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        h2 {
-            color: #ffd370;
-            margin-bottom: 20px;
-        }
+        /* 内容板块：天蓝色毛玻璃卡片 */
         .info-card {
             max-width: 800px;
             margin: 0 auto;
             line-height: 1.8;
+            padding: 35px;
+            background: rgba(100, 180, 255, 0.18);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(130, 200, 255, 0.32);
+            border-radius: 16px;
+        }
+        h2 {
+            color: #ffd370;
+            margin-bottom: 20px;
         }
     </style>
 </head>
@@ -124,119 +143,72 @@
         </div>
     </div>
 
-    <!-- 主页内容，原样保留 -->
     <div class="main-page" id="main">
         <nav>
-            <a href="#home">首页</a>
-            <a href="#intro">个人简介</a>
-            <a href="#hometown">我的家乡青海</a>
-            <a href="#view">青海风光</a>
-            <a href="#food">特色美食</a>
-            <a href="#culture">人文风情</a>
+            <a href=" ">首页</a >
+            <a href="#intro">个人简介</a >
+            <a href="#hometown">我的家乡青海</a >
+            <a href="#view">青海风光</a >
+            <a href="#food">特色美食</a >
+            <a href="#culture">人文风情</a >
         </nav>
-
-        <section id="home">
-            <div class="info-card">
-                <h2>首页</h2>
-                <p>欢迎来到我的世界。</p>
-            </div>
-        </section>
 
         <section id="intro">
             <div class="info-card">
                 <h2>个人简介</h2>
                 <h3>关于我</h3>
-                <p>姓名：冶晓燕</p>
-                <p>学院：信息工程与自动化学院</p>
-                <p>家乡：青海省海东市</p>
-                <p>专业：通信工程</p>
+                <p>姓名：冶晓燕</p >
+                <p>学院：信息工程与自动化学院</p >
+                <p>家乡：青海省海东市</p >
+                <p>专业：通信工程</p >
                 <br>
-                <p>自我介绍：我热衷于在文字里邂逅不同的人生，也喜欢用相机定格生活里的细碎美好，闲暇时会钻进厨房捣鼓美食。我迷恋人生沿途的风景，也珍惜校园时光，总盼着能把那些温柔又闪光的瞬间，都积攒起来和你分享。</p>
+                <p>自我介绍：我热衷于在文字里邂逅不同的人生，也喜欢用相机定格生活里的细碎美好，闲暇时会钻进厨房捣鼓美食。我迷恋人生沿途的风景，也珍惜校园时光，总盼着能把那些温柔又闪光的瞬间，都积攒起来和你分享。</p >
                 <br>
                 <h3>我的爱好</h3>
-                <p>拍照</p>
+                <p>拍照</p >
             </div>
         </section>
 
         <section id="hometown">
             <div class="info-card">
                 <h2>我的家乡青海</h2>
-
-                <p>青海被誉为中华水塔，天河锦绣，是一片辽阔纯净的土地。</p>
-
+                <p>青海被誉为中华水塔，天河锦绣，是一片辽阔纯净的土地。</p >
             </div>
-
         </section>
-
-
 
         <section id="view">
-
             <div class="info-card">
-
                 <h2>青海风光</h2>
-
-                <p>青海湖、茶卡盐湖、祁连草原、三江源。</p>
-
+                <p>青海湖、茶卡盐湖、祁连草原、三江源。</p >
             </div>
-
         </section>
-
-
 
         <section id="food">
-
             <div class="info-card">
-                 <h2>特色美食</h2>
-
-                <p>手抓羊肉、青海老酸奶。</p>
-
+                <h2>特色美食</h2>
+                <p>手抓羊肉、青海老酸奶。</p >
             </div>
-
         </section>
-
-
 
         <section id="culture">
-
             <div class="info-card">
-
                 <h2>人文风情</h2>
-
-                <p>多民族聚居、塔尔寺、热贡艺术。</p>
-
+                <p>多民族聚居、塔尔寺、热贡艺术。</p >
             </div>
-
         </section>
-
     </div>
 
-
-
     <script>
-
         const cover = document.getElementById('cover');
-
         const main = document.getElementById('main');
-
         cover.onclick = function () {
-
             cover.classList.add('fade-out');
-
             setTimeout(()=>{
-
                 cover.style.display = 'none';
-
                 main.style.display = 'block';
-                
                 document.body.style.overflow = 'auto';
-
             },700);
-
         }
-
     </script>
-
 </body>
-
 </html>
